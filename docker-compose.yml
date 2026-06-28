@@ -1,0 +1,17 @@
+services:
+  the-chronicler:
+    image: ghcr.io/ignaciominguezm/the-chronicler:latest
+    container_name: the-chronicler
+    restart: unless-stopped
+    ports:
+      - "3004:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    env_file:
+      - .env
+    networks:
+      - ignacio-net
+
+networks:
+  ignacio-net:
+    external: true
